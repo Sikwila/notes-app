@@ -1,0 +1,268 @@
+/* style.css */
+
+/* --- GLOBAL STYLES --- */
+body, html {
+  margin: 0;
+  padding: 0;
+  font-family: 'Nunito', 'Poppins', sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+
+body{
+background: linear-gradient(270deg, #fbc2eb, #a18cd1, #c9a0dc, #d8b4f2, #f1d0ff);
+  background-size: 1200% 1200%;
+   animation: gradientAnimation 25s ease infinite;
+  transition: background 0.5s ease;
+}
+
+@keyframes gradientAnimation {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 50% 50%; }
+  50% { background-position: 100% 50%; }
+  75% { background-position: 50% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* --- WELCOME PAGE --- */
+.welcome-page {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: url(./images/butterflies.jpeg) no-repeat center center/cover;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.welcome-content {
+  color: #fff;
+  z-index: 2; /* ensure text is above particles */
+  position: relative;
+  animation: fadeInUp 1.5s ease;
+}
+
+.welcome-content h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  line-height: 1.4;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.welcome-content button {
+  background: #ffffff;
+  color: #571094;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.welcome-content button:hover {
+  background: white;
+  color: #571094;
+}
+
+/* Particle canvas must sit on top of background but under content */
+#butterfly-particle-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+
+/* --- NOTES PAGE --- */
+
+.notes-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+  position: relative;
+  z-index: 1;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+header h1 {
+  font-size: 2rem;
+}
+
+#theme-toggle {
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: background 0.3s;
+}
+
+/* Input Sections */
+#note-input, #search-section {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+#note-input input, #note-input textarea,
+#search-section input {
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  transition: border 0.3s, background 0.3s;
+}
+
+#save-btn {
+  padding: 0.8rem 1rem;
+  border: none;
+  cursor: pointer;
+  border-radius: 25px;
+  background: #571094;
+  color: white;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+#save-btn:hover {
+  /* background: linear-gradient(-45deg, #8772AB, #C09EFF, #8433C0, #8d67c0); */
+  background-color: #c9c0dd;
+  color: #571094;
+  text-shadow: 10px 10px 80px #8d67c0 ;
+  font-weight: 900;
+}
+
+/* Notes List */
+#notes-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(250px,1fr));
+  gap: 1rem;
+}
+
+.note-card {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 15px;
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.note-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.note-card h3 {
+  margin-top: 0;
+}
+
+.note-card button {
+  margin-top: 0.5rem;
+  margin-right: 0.5rem;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  border-radius: 10px;
+  padding: 0.3rem 0.6rem;
+  transition: background 0.3s;
+}
+
+.note-card button:hover {
+  background: #8433C0;
+  color: white;
+}
+
+/* Edit Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.5);
+  justify-content:center;
+  align-items:center;
+}
+
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+}
+
+#close-modal {
+  position: absolute;
+  top:10px;
+  right:15px;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* Pulse Animation for new note */
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 rgba(132,51,192,0.4); }
+  50% { transform: scale(1.03); box-shadow: 0 0 12px rgba(132,51,192,0.6); }
+  100% { transform: scale(1); box-shadow: 0 0 0 rgba(132,51,192,0.4); }
+}
+
+.note-card.new {
+  animation: pulse 0.8s ease forwards;
+}
+
+/* PARTICLES */
+#particle-canvas {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  pointer-events: none;
+}
+
+/* DARK THEME */
+body.dark {
+  background: #0C0420;
+  color: #fff;
+}
+
+body.dark .note-card {
+  background: #5D3C64;
+}
+
+body.dark #save-btn, body.dark #theme-toggle {
+  background: #7B466A;
+  color: white;
+}
+
+body.dark #save-btn:hover, body.dark .note-card button:hover {
+  background: #9F6496;
+}
+
+body.dark #note-input input, body.dark #note-input textarea, body.dark #search-section input {
+  background: #7B466A;
+  border: 1px solid #9F6496;
+  color: #fff;
+}
+
+

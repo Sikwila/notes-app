@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Welcome | My Notes</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Background canvas for particles -->
+    <canvas id="butterfly-particle-canvas"></canvas>
+
+    <!-- Welcome Page -->
+    <div class="welcome-page">
+      <div class="welcome-content">
+        <h1>Turn your thoughts into notes,<br />and notes into actions.</h1>
+        <button id="enter-btn">Enter Notes</button>
+      </div>
+    </div>
+
+    <script src="butterfly-particles.js"></script>
+    <script>
+      const enterBtn = document.getElementById("enter-btn");
+      enterBtn.addEventListener("click", () => {
+        window.location.href = "notes.html";
+      });
+    </script>
+  </body>
+</html>

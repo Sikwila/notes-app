@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Notes</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="notes-page">
+      <header>
+        <h1>📝 My Notes</h1>
+        <button id="theme-toggle">🌙</button>
+      </header>
+
+      <section id="search-section" class="animated-section">
+        <input type="text" id="search" placeholder="Search notes..." />
+      </section>
+
+      <section id="note-input" class="animated-section">
+        <input type="text" id="note-title" placeholder="Note Title" />
+        <textarea
+          id="note-text"
+          placeholder="Write your note here..."
+        ></textarea>
+        <button id="save-btn">Save Note</button>
+      </section>
+
+      <section id="notes-list"></section>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal">
+      <div class="modal-content">
+        <span id="close-modal">&times;</span>
+        <h2>Edit Note</h2>
+        <input type="text" id="edit-title" placeholder="Edit Title" />
+        <textarea id="edit-text" placeholder="Edit Note"></textarea>
+        <button id="update-btn">Update</button>
+      </div>
+    </div>
+
+    <script src="particles.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
